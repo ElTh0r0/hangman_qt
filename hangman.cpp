@@ -76,7 +76,7 @@ void Hangman::setupActions() {
     m_pButtons.last()->setSizePolicy(QSizePolicy::Expanding,
                                      QSizePolicy::Fixed);
 
-    connect(m_pButtons.last(), &QToolButton::clicked, this, [=]() {
+    connect(m_pButtons.last(), &QToolButton::clicked, this, [this, i, sChar]() {
       m_pButtons.at(i)->setEnabled(false);
       emit checkLetter(sChar.toLatin1());
     });
