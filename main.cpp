@@ -50,7 +50,10 @@ auto main(int argc, char *argv[]) -> int {
 
   // Create folder including possible parent directories (mkPATH)
   if (!userDataDir.exists()) {
-    userDataDir.mkpath(userDataDir.absolutePath());
+    if (!userDataDir.mkpath(userDataDir.absolutePath())) {
+      qWarning() << "Couldn't create userDataDir:"
+                 << userDataDir.absolutePath();
+    }
   }
 
   const QString sDebugFile(QStringLiteral("debug.log"));
@@ -79,7 +82,7 @@ void setupLogger(const QString &sDebugFilePath, const QString &sAppName,
   // Create new file
   logfile.setFileName(sDebugFilePath);
   if (!logfile.open(QIODevice::WriteOnly)) {
-    qWarning() << "Couldn't create logging file: " << sDebugFilePath;
+    qWarning() << "Couldn't create logging file:" << sDebugFilePath;
   } else {
     qInstallMessageHandler(LoggingHandler);
   }
